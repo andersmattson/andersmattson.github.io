@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Ester fyller 18</title>
+    <style>
+      :root {
+        --bg-1: #fff1b8;
+        --bg-2: #ffd2d2;
+        --bg-3: #d9f7e8;
+        --card: rgba(255, 251, 245, 0.8);
+        --text: #35251b;
+        --muted: #7a5a4b;
+        --accent: #e36a4f;
+        --accent-soft: #ffd36e;
+        --track: rgba(53, 37, 27, 0.12);
+        --shadow: 0 24px 60px rgba(111, 72, 31, 0.16);
+        --sparkle: rgba(255, 255, 255, 0.75);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--text);
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 15% 20%, var(--sparkle), transparent 16%),
+          radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.55), transparent 12%),
+          radial-gradient(circle at 50% 100%, rgba(227, 106, 79, 0.16), transparent 24%),
+          linear-gradient(140deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .scene {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .balloon {
+        position: absolute;
+        bottom: -180px;
+        width: 88px;
+        height: 110px;
+        border-radius: 55% 55% 50% 50%;
+        opacity: 0.92;
+        box-shadow: inset -10px -16px 22px rgba(0, 0, 0, 0.08);
+        animation: driftUp linear infinite;
+      }
+
+      .balloon::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -48px;
+        width: 2px;
+        height: 52px;
+        transform: translateX(-50%);
+        background: rgba(122, 90, 75, 0.45);
+      }
+
+      .balloon::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -7px;
+        width: 14px;
+        height: 10px;
+        transform: translateX(-50%);
+        clip-path: polygon(50% 100%, 0 0, 100% 0);
+        background: inherit;
+      }
+
+      .balloon-one {
+        left: 6%;
+        background: linear-gradient(180deg, #ff9f7f, #e36a4f);
+        animation-duration: 18s;
+        animation-delay: -2s;
+      }
+
+      .balloon-two {
+        left: 20%;
+        width: 74px;
+        height: 96px;
+        background: linear-gradient(180deg, #ffe27a, #ffbf47);
+        animation-duration: 22s;
+        animation-delay: -9s;
+      }
+
+      .balloon-three {
+        right: 18%;
+        width: 84px;
+        height: 106px;
+        background: linear-gradient(180deg, #ffb5d2, #f277a4);
+        animation-duration: 20s;
+        animation-delay: -5s;
+      }
+
+      .balloon-four {
+        right: 5%;
+        width: 92px;
+        height: 116px;
+        background: linear-gradient(180deg, #a8f0d1, #59c89a);
+        animation-duration: 24s;
+        animation-delay: -13s;
+      }
+
+      .streamer {
+        position: absolute;
+        top: -40px;
+        width: 160px;
+        height: 320px;
+        opacity: 0.9;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        animation: sway 5.4s ease-in-out infinite;
+      }
+
+      .streamer-left {
+        left: 3%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 320'%3E%3Cpath d='M44 0C62 42 74 70 56 102C37 135 40 162 62 190C86 221 84 250 62 282C49 301 45 313 48 320' fill='none' stroke='%23e36a4f' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M76 0C94 39 103 67 90 95C77 123 76 148 96 176C116 205 114 239 93 270C84 284 80 301 83 320' fill='none' stroke='%23ffd36e' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E");
+        animation-delay: -0.8s;
+      }
+
+      .streamer-right {
+        right: 2%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 320'%3E%3Cpath d='M71 0C56 36 41 67 52 102C64 138 81 167 63 199C43 234 38 263 58 296C62 303 65 311 63 320' fill='none' stroke='%23f277a4' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M37 0C24 41 18 70 30 100C43 132 59 161 42 195C23 230 19 260 36 295C40 303 43 311 41 320' fill='none' stroke='%2359c89a' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E");
+        animation-delay: -2.4s;
+      }
+
+      .confetti {
+        position: absolute;
+        inset: 0;
+      }
+
+      .confetti span {
+        position: absolute;
+        top: -10%;
+        width: 10px;
+        height: 18px;
+        border-radius: 4px;
+        opacity: 0.75;
+        animation: confettiFall linear infinite;
+      }
+
+      .confetti span:nth-child(1) { left: 10%; background: #e36a4f; animation-duration: 10s; animation-delay: -1s; }
+      .confetti span:nth-child(2) { left: 18%; background: #ffd36e; animation-duration: 13s; animation-delay: -6s; }
+      .confetti span:nth-child(3) { left: 28%; background: #f277a4; animation-duration: 12s; animation-delay: -4s; }
+      .confetti span:nth-child(4) { left: 40%; background: #59c89a; animation-duration: 11s; animation-delay: -8s; }
+      .confetti span:nth-child(5) { left: 52%; background: #e36a4f; animation-duration: 14s; animation-delay: -3s; }
+      .confetti span:nth-child(6) { left: 63%; background: #ffd36e; animation-duration: 9s; animation-delay: -7s; }
+      .confetti span:nth-child(7) { left: 74%; background: #f277a4; animation-duration: 15s; animation-delay: -10s; }
+      .confetti span:nth-child(8) { left: 84%; background: #59c89a; animation-duration: 12s; animation-delay: -2s; }
+      .confetti span:nth-child(9) { left: 91%; background: #e36a4f; animation-duration: 10.5s; animation-delay: -5s; }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        filter: blur(10px);
+        opacity: 0.45;
+        pointer-events: none;
+      }
+
+      body::before {
+        top: -80px;
+        right: -40px;
+        background: radial-gradient(circle, rgba(255, 211, 110, 0.95), transparent 65%);
+      }
+
+      body::after {
+        bottom: -90px;
+        left: -50px;
+        background: radial-gradient(circle, rgba(227, 106, 79, 0.55), transparent 65%);
+      }
+
+      .panel {
+        width: min(720px, 100%);
+        padding: clamp(28px, 5vw, 56px);
+        border-radius: 32px;
+        background: var(--card);
+        position: relative;
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.25), transparent 30%),
+          radial-gradient(circle at top right, rgba(255, 211, 110, 0.24), transparent 25%);
+        pointer-events: none;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 8vw, 5.8rem);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      .intro,
+      .value,
+      .subtitle,
+      .progress-block,
+      .meta {
+        position: relative;
+      }
+
+      .intro {
+        margin: 22px 0 0;
+        max-width: 34rem;
+        font-size: 1.18rem;
+        line-height: 1.5;
+        color: var(--text);
+      }
+
+      .value {
+        margin: 28px 0 8px;
+        font-size: clamp(2.2rem, 7vw, 4.8rem);
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        text-shadow: 0 10px 24px rgba(227, 106, 79, 0.18);
+      }
+
+      .subtitle,
+      .dates,
+      .meta {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .subtitle {
+        font-size: 1.05rem;
+      }
+
+      .progress-block {
+        margin-top: 28px;
+      }
+
+      .progress-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .track {
+        overflow: hidden;
+        height: 16px;
+        border-radius: 999px;
+        background: var(--track);
+      }
+
+      .fill {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+        transition: width 0.8s ease-out;
+      }
+
+      .meta {
+        display: grid;
+        gap: 8px;
+        margin-top: 22px;
+        font-size: 0.95rem;
+      }
+
+      .celebration {
+        margin-top: 18px;
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      @keyframes driftUp {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(-4deg);
+        }
+        25% {
+          transform: translate3d(18px, -28vh, 0) rotate(2deg);
+        }
+        50% {
+          transform: translate3d(-12px, -56vh, 0) rotate(-3deg);
+        }
+        75% {
+          transform: translate3d(14px, -82vh, 0) rotate(3deg);
+        }
+        100% {
+          transform: translate3d(-8px, -122vh, 0) rotate(-2deg);
+        }
+      }
+
+      @keyframes sway {
+        0%, 100% {
+          transform: rotate(-4deg) translateY(0);
+        }
+        50% {
+          transform: rotate(5deg) translateY(8px);
+        }
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translate3d(0, -10vh, 0) rotate(0deg);
+        }
+        100% {
+          transform: translate3d(20px, 120vh, 0) rotate(540deg);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .panel {
+          border-radius: 24px;
+        }
+
+        .progress-row {
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .balloon {
+          opacity: 0.75;
+        }
+
+        .streamer {
+          width: 120px;
+          height: 240px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="streamer streamer-left"></div>
+      <div class="streamer streamer-right"></div>
+      <div class="balloon balloon-one"></div>
+      <div class="balloon balloon-two"></div>
+      <div class="balloon balloon-three"></div>
+      <div class="balloon balloon-four"></div>
+      <div class="confetti">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <main class="panel">
+      <h1>Snart 18, Ester</h1>
+      <p class="intro" id="intro">
+        Den här sidan är till dig, Ester. Den räknar varje ögonblick sedan morgonen du föddes, hela vägen fram till det exakta ögonblicket då du fyller 18.
+      </p>
+      <p class="value" id="decimalAge">0.000000000</p>
+      <p class="subtitle" id="headline">Ett levande firande av din resa från 3 mars 2008 klockan 08:00 till din 18-årsdag.</p>
+
+      <section class="progress-block" aria-label="Framsteg mot 18 år">
+        <div class="progress-row">
+          <span id="progressLabel">0.000000% av vägen till ditt 18:e år</span>
+          <span id="remainingLabel">18.000000000 år kvar</span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div class="fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <section class="meta">
+        <p class="dates"><strong>Din början:</strong> <span id="startDate"></span></p>
+        <p class="dates"><strong>Din 18-årsdag:</strong> <span id="targetDate"></span></p>
+        <p class="dates"><strong>Esters dagar:</strong> <span id="daysLived">0.000000</span></p>
+        <p class="dates"><strong>Tid kvar till ögonblicket:</strong> <span id="timeRemaining"></span></p>
+        <p class="celebration" id="celebration">Varje sekund lägger till ännu en glittrande liten del av din historia.</p>
+      </section>
+    </main>
+
+    <script>
+      const start = new Date(2008, 2, 3, 8, 0, 0, 0);
+      const target = new Date(2026, 2, 3, 8, 0, 0, 0);
+      const totalDuration = target.getTime() - start.getTime();
+
+      const decimalAgeEl = document.getElementById('decimalAge');
+      const headlineEl = document.getElementById('headline');
+      const progressLabelEl = document.getElementById('progressLabel');
+      const remainingLabelEl = document.getElementById('remainingLabel');
+      const progressFillEl = document.getElementById('progressFill');
+      const startDateEl = document.getElementById('startDate');
+      const targetDateEl = document.getElementById('targetDate');
+      const daysLivedEl = document.getElementById('daysLived');
+      const timeRemainingEl = document.getElementById('timeRemaining');
+      const celebrationEl = document.getElementById('celebration');
+
+      const dateFormatter = new Intl.DateTimeFormat('sv-SE', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      startDateEl.textContent = dateFormatter.format(start);
+      targetDateEl.textContent = dateFormatter.format(target);
+
+      function formatRemaining(ms) {
+        if (ms <= 0) return 'Ester har officiellt fyllt 18';
+
+        let totalSeconds = Math.floor(ms / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        totalSeconds -= days * 86400;
+        const hours = Math.floor(totalSeconds / 3600);
+        totalSeconds -= hours * 3600;
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds - minutes * 60;
+
+        return `${days} d ${hours} h ${minutes} min ${seconds} s`;
+      }
+
+      function tick() {
+        const now = Date.now();
+        const elapsed = Math.min(Math.max(now - start.getTime(), 0), totalDuration);
+        const decimalAge = (elapsed / totalDuration) * 18;
+        const progress = (decimalAge / 18) * 100;
+        const yearsRemaining = Math.max(18 - decimalAge, 0);
+        const remainingMs = target.getTime() - now;
+        const daysLived = elapsed / 86400000;
+
+        decimalAgeEl.textContent = decimalAge.toFixed(9);
+        progressLabelEl.textContent = `${progress.toFixed(6)}% av vägen till ditt 18:e år`;
+        remainingLabelEl.textContent = `${yearsRemaining.toFixed(9)} år kvar`;
+        progressFillEl.style.width = `${progress}%`;
+        daysLivedEl.textContent = daysLived.toFixed(6);
+        timeRemainingEl.textContent = formatRemaining(remainingMs);
+
+        if (remainingMs <= 0) {
+          headlineEl.textContent = 'Grattis på 18-årsdagen, Ester.';
+          celebrationEl.textContent = 'Den här dagen är din. Väntan är över och firandet är här på riktigt.';
+          decimalAgeEl.textContent = '18.000000000';
+          remainingLabelEl.textContent = '0.000000000 år kvar';
+          progressLabelEl.textContent = '100.000000% av vägen till ditt 18:e år';
+          progressFillEl.style.width = '100%';
+          daysLivedEl.textContent = (totalDuration / 86400000).toFixed(6);
+          return;
+        }
+
+        celebrationEl.textContent = 'En ljus och glad uppräkning till en väldigt speciell födelsedag: din.';
+
+        requestAnimationFrame(tick);
+      }
+
+      tick();
+    </script>
+  </body>
+</html>
